@@ -1,0 +1,66 @@
+/*
+  This is the new CSS file for the star rating widget.
+  Your index.html is already looking for this file.
+*/
+
+/* 1. Rating Widget Container */
+#rating-widget {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+#rating-widget h4 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+/* 2. Star Rating Block */
+.star-rating {
+    display: flex;
+    /* This reverses the star order so the hover trick works */
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    margin-bottom: 10px;
+}
+
+/* 3. Individual Star Styling */
+.star-rating .star {
+    font-size: 2.5rem; /* Makes stars larger */
+    color: #ccc; /* Default empty star color */
+    cursor: pointer;
+    transition: color 0.2s ease;
+    padding: 0 3px;
+}
+
+/* 4. The Hover Trick */
+/* When a star is hovered, color all stars "before" it */
+.star-rating:not(.saved) .star:hover,
+.star-rating:not(.saved) .star:hover ~ .star {
+    color: #f3d403; /* Gold color */
+}
+
+/* 5. Clicked/Saved State */
+/* When a rating is saved, only color the selected stars */
+.star-rating.saved .star.selected,
+.star-rating.saved .star.selected ~ .star {
+    color: #f3d403;
+}
+
+/* 6. Feedback Messages */
+#rating-thanks {
+    display: none; /* Hidden by default */
+    font-size: 0.9rem;
+    color: #008000; /* Green */
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+#average-rating {
+    font-size: 0.9rem;
+    color: #666;
+    min-height: 1.2em; /* Prevents layout jump */
+}
+

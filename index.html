@@ -1,37 +1,63 @@
 <!DOCTYPE html>
 <html lang="en">
 
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RealMeta</title>
 
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700&display=swap" rel="stylesheet">
 
+
     <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
 
+
     <link rel="stylesheet" href="style.css">
+    
+    <!-- === ADDITIONS FOR RATING FEATURE === -->
+    
+    <!-- 1. Add the new rating stylesheet -->
+    <link rel="stylesheet" href="rating.css">
+
+
+    <!-- 2. Add the Firebase SDK scripts -->
+    <!-- We use 'compat' versions for simpler integration with your app.js -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js" defer></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js" defer></script>
+    
+    <!-- 3. Add the new rating logic script -->
+    <script src="rating.js" defer></script>
+    
+    <!-- === END OF ADDITIONS === -->
 </head>
 
+
 <body>
+
 
     <section class="page" id="loading-page">
         <div class="page-content">
             <h1 class="logo-text">RealMeta</h1>
 
+
             <lottie-player src="lottie/loading-animation.json" background="transparent" speed="1"
                 style="width: 250px; height: 250px;" loop autoplay>
             </lottie-player>
+
 
             <p class="status-text">Initializing Museumverse...</p>
         </div>
     </section>
 
+
     <section class="page" id="scanner-page">
         <video id="webcam-feed" autoplay playsinline></video>
+
 
         <div class="scanner-overlay">
             <header class="scanner-header">
@@ -39,9 +65,11 @@
                 <button class="tour-button" title="Tour">ℹ️</button>
             </header>
 
+
             <div class="scanner-reticle">
                 
             </div>
+
 
             <!-- Scanner Buttons Container -->
             <div class="scanner-button-container">
@@ -49,19 +77,23 @@
                 <button class="scanner-btn" id="scan-qr-btn">📱 Scan QR</button>
             </div>
 
+
             <p class="scanner-instruction">Point your camera at an artwork</p>
         </div>
     </section>
+
 
     <section class="page" id="info-page">
         <div class="info-header">
             <button id="back-to-scanner-btn">&lt; Back</button>
         </div>
 
+
         <div class="info-content-wrapper">
             <div class="info-hero">
                 <img id="captured-image" src="" alt="Scanned Artwork" style="width: 100%; height: 100%; object-fit: cover;">
             </div>
+
 
             <div class="info-text-content">
                 <h2 id="info-title">Painting Title</h2>
@@ -69,8 +101,47 @@
                 <p id="info-description">
                     The painting's description will go here...
                 </p>
+
+
+                <!-- 
+                  === RATING WIDGET HTML ===
+                  This block is hidden by default and will be shown by rating.js 
+                  after a successful scan.
+                -->
+                <div id="rating-widget" style="display: none;">
+                    <h4>Rate this painting:</h4>
+                    <div class="star-rating">
+                        <!-- These are in reverse order for the CSS hover trick -->
+                        <span class="star" data-value="5">&#9733;</span>
+                        <span class="star" data-value="4">&#9733;</span>
+                        <span class="star" data-value="3">&#9733;</span>
+                        <span class="star" data-value="2">&#9733;</span>
+                        <span class="star" data-value="1">&#9733;</span>
+                    </div>
+                    <p id="rating-thanks">Thanks for your rating!</p>
+                    <div id="average-rating"></div>
+                </div>
+                <!-- === END OF RATING WIDGET === -->
+
+
+                <!-- 
+                  === NEW FEEDBACK FORM HTML (Added) ===
+                  This block is also hidden by default
+                -->
+                <div id="feedback-widget" style="display: none;">
+                    <h4>Leave Feedback:</h4>
+                    <form id="feedback-form">
+                        <textarea id="feedback-input" placeholder="What do you think of this painting?" rows="4"></textarea>
+                        <button type="submit" id="feedback-submit-btn">Submit</button>
+                        <p id="feedback-thanks">Thank you for your feedback!</p>
+                    </form>
+                </div>
+                <!-- === END OF FEEDBACK FORM === -->
+
+
             </div>
         </div>
+
 
         <div class="info-action-bar">
             <button class="action-btn" id="play-audio-btn">
@@ -79,8 +150,10 @@
         </div>
     </section>
 
+
     <script src="cache.js"></script>
     <script src="app.js"></script>
 </body>
+
 
 </html>

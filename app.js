@@ -12,6 +12,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const playAudioBtn = document.getElementById('play-audio-btn');
     const capturedImageElement = document.getElementById('captured-image');
 
+    // --- ✨ RATING & FEEDBACK WIDGET ELEMENTS ✨ ---
+    const ratingWidget = document.getElementById('rating-widget');
+    const feedbackWidget = document.getElementById('feedback-widget'); // Added feedback widget
+
     // --- Button Elements ---
     const scanImageBtn = document.getElementById('scan-image-btn');
     const scanQrBtn = document.getElementById('scan-qr-btn');
@@ -22,6 +26,10 @@ document.addEventListener('DOMContentLoaded', () => {
     let capturedImageData = null;
     let currentSpeech = null;
     let isAudioPlaying = false;
+    
+    // --- ✨ ANALYTICS STATE VARIABLES ✨ ---
+    let dwellStartTime = null;
+    let currentPaintingIdForAnalytics = null;
 
     // --- Backend API URLs ---
     const CLASSIFY_API = 'https://realmeta-backend-1.onrender.com/api/classify';
@@ -183,6 +191,28 @@ document.addEventListener('DOMContentLoaded', () => {
                 capturedImageElement.src = capturedImageData;
                 console.log('🖼 Displaying captured image');
             }
+
+            // --- ✨ ADDED RATING, FEEDBACK & ANALYTICS ✨ ---
+            // Sanitize the title to use as a Firebase-safe ID
+            const paintingId = title.replace(/\s+/g, '_').replace(/[.#$/\[\]]/g, '').toLowerCase();
+            const paintingName = title;
+            
+            // 1. Setup Rating & Feedback Widgets
+            if (typeof setupRatingWidget === 'function') {
+                setupRatingWidget(paintingId, paintingName);
+            } else {
+                console.error("rating.js (setupRatingWidget) is not loaded yet.");
+            }
+            
+            // 2. Start Dwell Time Timer & Log Scan Event
+            currentPaintingIdForAnalytics = paintingId;
+            dwellStartTime = Date.now();
+            if (typeof logScanEvent === 'function') {
+                logScanEvent(paintingId, paintingName);
+            } else {
+                console.error("rating.js (logScanEvent) is not loaded yet.");
+            }
+            // --- END OF NEW FEATURES CALL ---
 
             console.log('✅ Showing painting info:', { title, artist });
             showPage('info-page');
@@ -398,6 +428,27 @@ document.addEventListener('DOMContentLoaded', () => {
                 capturedImageElement.src = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="100" height="100"%3E%3Crect fill="%23333" width="100" height="100"/%3E%3C/svg%3E';
             }
 
+            // --- ✨ ADDED RATING, FEEDBACK & ANALYTICS ✨ ---
+            const paintingId = painting._id; // This is a perfect ID
+            const paintingName = title;
+            
+            // 1. Setup Rating & Feedback Widgets
+            if (typeof setupRatingWidget === 'function') {
+                setupRatingWidget(paintingId, paintingName);
+            } else {
+                console.error("rating.js (setupRatingWidget) is not loaded yet.");
+            }
+            
+            // 2. Start Dwell Time Timer & Log Scan Event
+            currentPaintingIdForAnalytics = paintingId;
+            dwellStartTime = Date.now();
+            if (typeof logScanEvent === 'function') {
+                logScanEvent(paintingId, paintingName);
+            } else {
+                console.error("rating.js (logScanEvent) is not loaded yet.");
+            }
+            // --- END OF NEW FEATURES CALL ---
+
             console.log('✅ Showing painting from database:', { title, artist });
             showPage('info-page');
             isScanning = false;
@@ -440,6 +491,31 @@ document.addEventListener('DOMContentLoaded', () => {
             isAudioPlaying = false;
             playAudioBtn.textContent = '▶ Play Audio Guide';
         }
+        
+        // --- ✨ ADDED RATING, FEEDBACK & ANALYTICS RESET ✨ ---
+        
+        // 1. Stop Dwell Time Timer & Save
+        if (dwellStartTime && currentPaintingIdForAnalytics) {
+            const dwellTimeSeconds = Math.round((Date.now() - dwellStartTime) / 1000);
+            if (typeof saveDwellTime === 'function') {
+                saveDwellTime(currentPaintingIdForAnalytics, dwellTimeSeconds);
+            }
+            // Reset analytics vars
+            dwellStartTime = null;
+            currentPaintingIdForAnalytics = null;
+        }
+
+        // 2. Hide Rating Widget
+        if (ratingWidget) {
+            ratingWidget.style.display = 'none';
+        }
+
+        // 3. Hide Feedback Widget
+        if (feedbackWidget) {
+            feedbackWidget.style.display = 'none';
+        }
+        // --- END OF NEW FEATURES RESET ---
+        
         showPage('scanner-page');
     });
 
@@ -458,3 +534,4 @@ document.addEventListener('DOMContentLoaded', () => {
     // Run the app!
     initApp();
 });
+
