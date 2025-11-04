@@ -25,7 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- Backend API URLs ---
     const CLASSIFY_API = 'https://realmeta-backend-1.onrender.com/api/classify';
-    const SEARCH_PAINTING_API = 'http://127.0.0.1:5000/api/paintings/search';
+    const SEARCH_PAINTING_API = 'https://backend-02-reru.onrender.com/api/paintings/search';
 
     // This is our main "app start" function
     function initApp() {

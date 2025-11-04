@@ -1,7 +1,7 @@
 // ===== CACHE.JS - PWA OFFLINE CACHING =====
 // Fetches paintings from admin backend and caches for offline use
 
-const API_URL = 'http://127.0.0.1:5000/api/paintings/all';
+const API_URL = 'https://backend-02-reru.onrender.com/api/paintings/all';
 // For production, change to: 'https://your-admin-backend.com/api/paintings/all'
 
 // ===== FETCH PAINTINGS FROM BACKEND =====
@@ -196,7 +196,7 @@ async function logScan(paintingId) {
     if (navigator.onLine) {
       console.log('📊 Logging scan for painting:', paintingId);
       
-      const response = await fetch(`http://127.0.0.1:5000/api/paintings/${paintingId}/scan`, {
+      const response = await fetch(`https://backend-02-reru.onrender.com/api/paintings/${paintingId}/scan`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' }
       });
