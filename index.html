@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RealMeta</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700&display=swap" rel="stylesheet">
+
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <section class="page" id="loading-page">
+        <div class="page-content">
+            <h1 class="logo-text">RealMeta</h1>
+
+            <lottie-player src="lottie/loading-animation.json" background="transparent" speed="1"
+                style="width: 250px; height: 250px;" loop autoplay>
+            </lottie-player>
+
+            <p class="status-text">Initializing Museumverse...</p>
+        </div>
+    </section>
+
+    <section class="page" id="scanner-page">
+        <video id="webcam-feed" autoplay playsinline></video>
+
+        <div class="scanner-overlay">
+            <header class="scanner-header">
+                <h1 class="logo-text">RealMeta</h1>
+                <button class="tour-button" title="Tour">ℹ️</button>
+            </header>
+
+            <div class="scanner-reticle">
+                
+            </div>
+
+            <!-- Scanner Buttons Container -->
+            <div class="scanner-button-container">
+                <button class="scanner-btn" id="scan-image-btn">📷 Scan Image</button>
+                <button class="scanner-btn" id="scan-qr-btn">📱 Scan QR</button>
+            </div>
+
+            <p class="scanner-instruction">Point your camera at an artwork</p>
+        </div>
+    </section>
+
+    <section class="page" id="info-page">
+        <div class="info-header">
+            <button id="back-to-scanner-btn">&lt; Back</button>
+        </div>
+
+        <div class="info-content-wrapper">
+            <div class="info-hero">
+                <img id="captured-image" src="" alt="Scanned Artwork" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+
+            <div class="info-text-content">
+                <h2 id="info-title">Painting Title</h2>
+                <h3 id="info-artist">Artist Name</h3>
+                <p id="info-description">
+                    The painting's description will go here...
+                </p>
+            </div>
+        </div>
+
+        <div class="info-action-bar">
+            <button class="action-btn" id="play-audio-btn">
+                ▶ Play Audio Guide
+            </button>
+        </div>
+    </section>
+
+    <script src="cache.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
